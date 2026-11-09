@@ -13,13 +13,48 @@ export interface ProfileOption {
   features: string[];
 }
 
-export type ProjectCategory = 'AI & Deep Learning' | 'Cloud & Distributed Systems' | 'Full-Stack Engineering' | 'Social Impact & EdTech';
+export type ProjectCategory =
+  | 'AI & Deep Learning'
+  | 'Cloud & Distributed Systems'
+  | 'Full-Stack Engineering'
+  | 'Fintech & Security'
+  | 'Social Impact & EdTech';
+
+export type CardThemeColor =
+  | 'amber'
+  | 'cyan'
+  | 'red'
+  | 'purple'
+  | 'emerald'
+  | 'rose'
+  | 'lime'
+  | 'orange'
+  | 'blue'
+  | 'indigo'
+  | 'teal';
+
+export type CardIconType =
+  | 'credit-card'
+  | 'multi-tenant'
+  | 'shield'
+  | 'rag-network'
+  | 'medical-dna'
+  | 'cloud-engine'
+  | 'satellite'
+  | 'voice-sound'
+  | 'artisan'
+  | 'active-loop'
+  | 'classroom'
+  | 'cart';
 
 export interface Project {
   id: string;
   title: string;
   seriesTag: string;
   category: ProjectCategory;
+  subheadingTags: string;
+  themeColor: CardThemeColor;
+  iconType: CardIconType;
   matchScore: string;
   year: string;
   status: 'In Production' | 'Research Paper' | 'Deployed' | 'Open Source';

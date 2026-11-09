@@ -9,6 +9,10 @@
 
 Designed and architected for **Balaji Jyotiram Mali** — AI Engineer, Applied Machine Learning Specialist, Generative AI Researcher, and Software Developer based in Bengaluru, India.
 
+- **LinkedIn:** [linkedin.com/in/balaji-mali0905](https://www.linkedin.com/in/balaji-mali0905/)
+- **GitHub:** [github.com/MALIBALAJI95](https://github.com/MALIBALAJI95)
+- **Portfolio:** [balaji-mali095.lovable.app](https://balaji-mali095.lovable.app/)
+
 ---
 
 ## 🎬 Concept & Cinematic Architecture
@@ -18,7 +22,15 @@ This portfolio breaks away from conventional developer resumes by structuring Ba
 - **Cinematic Intro:** Typographic title reveal (*"BALAJI — THE ENGINEERING SERIES"*), skippable with `Escape`, session-cached, and respecting `prefers-reduced-motion`.
 - **"Who's Exploring?" Profile Picker:** Audience-tailored perspectives (Recruiter, Developer, Explorer) that highlight relevant sections and focus areas without requiring accounts.
 - **Billboard Hero:** Full-bleed streaming billboard featuring live badges (*99% Match, 4 Seasons, 4K Ultra HD*), location coordinate (*Bengaluru, India*), and fast-action CTAs.
-- **Horizontal Project Carousels:** Categorized rows (*Core AI & Deep Learning*, *Cloud & Distributed Systems*, *Social Impact & Accessible EdTech*) with hover zoom, poster badges, and interactive specs.
+- **Cinema-Grade Horizontal Carousel Rail:** 3D perspective scrollable rail featuring glowing custom vector illustrations (Payment Gateway credit cards, Multi-Tenant app grids, Cyber AI shields, RAG query graphs), vibrant ambient theme colors (Amber, Cyan, Red, Purple, Emerald), and hover cursor badge ("VIEW").
+- **Featured Systems:**
+  - **Payment Gateway System:** Full-stack UPI & card payment gateway built around a strict deterministic state machine with Redis distributed mutex locks.
+  - **Multi-Tenant SaaS Platform:** Shared-database multi-tenancy with strict PostgreSQL Row-Level Security (RLS) tenant isolation and 4-tier JWT/RBAC.
+  - **Sentinel AI — Intrusion Detection:** Deep learning threat detection engine identifying network flow anomalies in real time.
+  - **VeriWeave — Grounded RAG:** Adaptive multi-path retrieval engine with hybrid vector/BM25 indexing and citation verification.
+  - **ClinicalBERT — Medical ICD Coding:** Domain-adapted transformer classifier automating ICD medical code prediction from clinical summaries.
+  - **PropSeekr Matching Engine:** Real-time property-broker matchmaking engine running on AWS ECS with automated CI/CD slashing deployment overhead by 80%.
+  - **Ganit-Mitra (गणित-मित्र):** 100% offline, voice-first Marathi mathematics learning application for rural students.
 - **Project Detail Overlays:** Keyboard-accessible modal with in-depth problem statements, proposed solutions, architecture flows, tech stacks, and quantifiable benchmarks.
 - **My Journey (Seasons & Episodes):** 4 episodic seasons spanning university foundations (Season 1), medical transformer NLP (Season 2), AWS production systems (Season 3), and multi-path grounded RAG (Season 4).
 - **Technical Arsenal:** Filterable engineering capability matrix categorized cleanly without fake percentage bars.
@@ -52,7 +64,7 @@ Balaji-Portfolio/
 │   │   ├── intro/            # Cinematic typographic intro sequence
 │   │   ├── profiles/         # "Who's exploring?" profile selector
 │   │   ├── hero/             # Billboard hero with live streaming badges
-│   │   ├── projects/         # Horizontal carousels & detail modals
+│   │   ├── projects/         # 3D horizontal carousel, card graphics & modals
 │   │   ├── journey/          # 4-Season episodic career timeline
 │   │   ├── skills/           # Categorized technical arsenal
 │   │   ├── experience/       # Production experience timeline
@@ -79,59 +91,23 @@ Balaji-Portfolio/
 
 ## 🚀 Getting Started
 
-### Prerequisites
-- Node.js 18+ (tested on Node v22.23.3)
-- npm 9+
-
 ### 1. Installation
 ```bash
 npm install
 ```
 
 ### 2. Local Development
-Start the local development server:
 ```bash
 npm run dev
 ```
 Open your browser at `http://localhost:3000`.
 
 ### 3. Production Build
-Compile and bundle static assets for production:
 ```bash
 npm run build
-```
-The output will be placed in the `dist/` directory.
-
-### 4. Production Preview
-Preview the production build locally:
-```bash
-npm run preview
 ```
 
 ---
 
 ## 🌐 Vercel Deployment
-
-This project is 100% static and pre-configured for instant deployment on Vercel:
-
-1. Push your repository to GitHub:
-   ```bash
-   git init
-   git add .
-   git commit -m "feat: complete Balaji - The Engineering Series cinematic portfolio"
-   git branch -M main
-   git remote add origin https://github.com/MALIBALAJI95/<repo-name>.git
-   git push -u origin main
-   ```
-2. Import the repository in [Vercel](https://vercel.com).
-3. Framework Preset: **Vite**.
-4. Build Command: `npm run build`
-5. Output Directory: `dist`
-6. Click **Deploy**.
-
-The included `vercel.json` ensures all client-side routes and deep links resolve smoothly without 404s.
-
----
-
-## 🔒 Source Integrity & Clean-Room Assurance
-All biographical details, academic records (RV University B.Sc. Hons. Data Science 2023–2027), work experience (PropSeekr, ThriveTogether, Dhee Center), and project technical details (VeriWeave, ClinicalBERT, PropSeekr, CropRadar, Ganit-Mitra, GI Connect) have been verified directly from Balaji's authentic portfolio (`balaji-mali095.lovable.app`) and public developer profiles. No external proprietary code was copied.
+The repository includes `vercel.json` configured for SPA routing. Connect the repository in Vercel with framework preset **Vite** and deploy directly.

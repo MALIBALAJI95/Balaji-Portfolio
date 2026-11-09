@@ -102,7 +102,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                 </a>
                 <a href={PERSONAL_INFO.linkedin} target="_blank" rel="noreferrer" className="flex items-center gap-1 hover:text-rose-700">
                   <Linkedin className="w-3.5 h-3.5 text-zinc-800" />
-                  linkedin.com/in/balaji-mali
+                  linkedin.com/in/balaji-mali0905
                 </a>
               </div>
             </div>
@@ -176,36 +176,72 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                 <div>
                   <div className="flex items-baseline justify-between">
                     <span className="font-bold text-xs text-zinc-950">
+                      Payment Gateway System — Full-Stack Fintech Engine
+                    </span>
+                    <span className="text-[11px] text-zinc-600">2026</span>
+                  </div>
+                  <p className="text-xs text-zinc-700">
+                    A full-stack UPI & card payment gateway built around a strict payment state machine with Redis distributed locks for idempotency, card tokenization, and double-entry ledger bookkeeping. Stack: Node.js, Express, PostgreSQL, React, Docker, Redis.
+                  </p>
+                </div>
+
+                <div>
+                  <div className="flex items-baseline justify-between">
+                    <span className="font-bold text-xs text-zinc-950">
+                      Multi-Tenant SaaS Platform — Enterprise Security Architecture
+                    </span>
+                    <span className="text-[11px] text-zinc-600">2026</span>
+                  </div>
+                  <p className="text-xs text-zinc-700">
+                    Shared-database multi-tenancy platform with strict PostgreSQL Row-Level Security (RLS) isolation, 4-tier JWT authentication (RBAC), and automated workspace provisioning. Stack: Node.js, React, PostgreSQL, Docker Compose, TypeScript.
+                  </p>
+                </div>
+
+                <div>
+                  <div className="flex items-baseline justify-between">
+                    <span className="font-bold text-xs text-zinc-950">
                       VeriWeave — Grounded Multi-Path RAG Engine
                     </span>
                     <span className="text-[11px] text-zinc-600">2026</span>
                   </div>
                   <p className="text-xs text-zinc-700">
-                    High-precision RAG platform eliminating LLM hallucinations via multi-path query decomposition, hybrid vector/BM25 retrieval, and citation verification. Stack: Python, LangChain, Qdrant, FastAPI, Docker.
+                    High-precision enterprise RAG platform eliminating LLM hallucinations via adaptive multi-path query decomposition, hybrid vector (Qdrant) / sparse BM25 retrieval, and citation verification. Stack: Python, LangChain, Qdrant, FastAPI, Docker.
                   </p>
                 </div>
 
                 <div>
                   <div className="flex items-baseline justify-between">
                     <span className="font-bold text-xs text-zinc-950">
-                      ClinicalBERT — Medical ICD Coding Research
+                      ClinicalBERT — Medical ICD Diagnostic Code Classifier
                     </span>
                     <span className="text-[11px] text-zinc-600">2025</span>
                   </div>
                   <p className="text-xs text-zinc-700">
-                    Fine-tuned ClinicalBERT for multi-label ICD code prediction on MIMIC-III clinical discharge summaries, utilizing asymmetric focal loss to resolve heavy label imbalance.
+                    Fine-tuned ClinicalBERT for multi-label ICD-9/10 prediction on clinical discharge notes (MIMIC-III), utilizing custom asymmetric focal loss to resolve heavy multi-label class imbalance. Stack: Python, PyTorch, Transformers, ClinicalBERT.
                   </p>
                 </div>
 
                 <div>
                   <div className="flex items-baseline justify-between">
                     <span className="font-bold text-xs text-zinc-950">
-                      Ganit-Mitra — 100% Offline Marathi Voice AI
+                      PropSeekr Intelligent Matching Engine
+                    </span>
+                    <span className="text-[11px] text-zinc-600">2026</span>
+                  </div>
+                  <p className="text-xs text-zinc-700">
+                    Real-time backend API and matching engine pairing property inventory with broker criteria on AWS ECS, RDS, and Redis; automated GitHub Actions CI/CD pipeline cutting deployment effort by 80%. Stack: Node.js, Express, PostgreSQL, Redis, AWS.
+                  </p>
+                </div>
+
+                <div>
+                  <div className="flex items-baseline justify-between">
+                    <span className="font-bold text-xs text-zinc-950">
+                      Ganit-Mitra (गणित-मित्र) — 100% Offline Marathi Voice AI
                     </span>
                     <span className="text-[11px] text-zinc-600">2025</span>
                   </div>
                   <p className="text-xs text-zinc-700">
-                    Offline voice-first mathematics learning application for primary school students in rural Maharashtra, recognizing regional Marathi speech phonemes without internet access.
+                    Offline voice-first mathematics learning application for primary school students in rural Maharashtra, recognizing regional Marathi speech phonemes without internet access. Stack: Python, Vosk Offline ASR, React, PWA, SQLite.
                   </p>
                 </div>
               </div>

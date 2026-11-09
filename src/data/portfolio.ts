@@ -19,7 +19,7 @@ export const PERSONAL_INFO = {
   email: 'malibalaji1050@gmail.com',
   phone: '+91 9970237888',
   github: 'https://github.com/MALIBALAJI95',
-  linkedin: 'https://www.linkedin.com/in/balaji-mali',
+  linkedin: 'https://www.linkedin.com/in/balaji-mali0905/',
   portfolio: 'https://balaji-mali095.lovable.app/',
   education: {
     degree: 'B.Sc. (Hons.) Data Science',
@@ -32,7 +32,7 @@ export const PERSONAL_INFO = {
   metrics: [
     { label: 'Deployment Overhead Cut', value: '80%' },
     { label: 'Engineering Seasons', value: '04' },
-    { label: 'Production Systems', value: '10+' },
+    { label: 'Production Systems', value: '12+' },
     { label: 'Match Rating', value: '99%' }
   ]
 };
@@ -55,12 +55,12 @@ export const VIEWER_PROFILES: ProfileOption[] = [
     name: 'Developer',
     role: 'Peer Engineer / Architect',
     subtitle: 'Inspect system architecture, tech stacks, GitHub repos, and deep technical decisions.',
-    description: 'Explore multi-path RAG pipelines (VeriWeave), ClinicalBERT fine-tuning, AWS microservices, database schemas, and clean codebases.',
+    description: 'Explore multi-path RAG pipelines (VeriWeave), payment state machines, multi-tenant SaaS isolation, ClinicalBERT NLP, and AWS microservices.',
     avatarBg: 'from-blue-600 to-cyan-900',
     avatarIcon: 'Code2',
     focusBadge: 'SYSTEMS & CODE EXPLORER',
     targetSection: '#projects',
-    features: ['VeriWeave RAG Architecture', 'ClinicalBERT Medical NLP', 'AWS & Redis Scalability', 'GitHub Code Repositories']
+    features: ['Payment Gateway State Machine', 'Multi-Tenant SaaS Platform', 'VeriWeave RAG Architecture', 'ClinicalBERT Medical NLP']
   },
   {
     id: 'explorer',
@@ -78,10 +78,128 @@ export const VIEWER_PROFILES: ProfileOption[] = [
 
 export const FEATURED_PROJECTS: Project[] = [
   {
+    id: 'payment-gateway',
+    title: 'PAYMENT GATEWAY SYSTEM',
+    seriesTag: 'B ORIGINAL',
+    category: 'Fintech & Security',
+    subheadingTags: 'FULL-STACK • FINTECH • MICROSERVICES',
+    themeColor: 'amber',
+    iconType: 'credit-card',
+    matchScore: '99% Match',
+    year: '2026',
+    status: 'In Production',
+    posterBadge: 'FINTECH CORE',
+    featured: true,
+    coverImage: 'https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=800&q=80',
+    backdropImage: 'https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=1600&q=85',
+    shortDescription: 'A full-stack UPI & card payment gateway built around a strict payment state machine.',
+    overview: 'A robust, mission-critical payment orchestration engine designed for high transaction volume, idempotent order processing, and zero-loss financial reconciliation. Implements strict state transitions (INITIATED -> PENDING -> AUTHORIZED -> CAPTURED -> SETTLED) with asynchronous webhook signatures and double-entry ledger bookkeeping.',
+    problemStatement: 'Fintech systems face catastrophic data corruption and double charges when distributed networks drop packets or fire concurrent webhook retries during checkout.',
+    proposedSolution: 'Engineered an immutable payment state machine in Node.js & PostgreSQL backed by distributed Redis locks for strict idempotency. Integrated UPI dynamic intent routes, card tokenization vaults, and append-only financial balance ledgers.',
+    architectureDetails: [
+      'Idempotent API Gateway with Redis Distributed Mutex Locks',
+      'Strict Deterministic State Machine for Payment Lifecycles',
+      'UPI Intent & Collect Asynchronous Webhook Handlers',
+      'Double-Entry Immutable Transaction Ledger with Audit Logs',
+      'PCI-DSS Compliant Card Tokenization Vault Sandbox'
+    ],
+    techStack: ['Node.js', 'Express', 'PostgreSQL', 'React', 'Docker', 'Redis'],
+    keyContributions: [
+      'Architected end-to-end payment state machine preventing duplicate authorizations and race conditions.',
+      'Developed real-time webhook listeners with cryptographic HMAC SHA-256 signature verification.',
+      'Containerized the service with Docker and orchestrated automated migration scripts.'
+    ],
+    results: [
+      'Sub-50ms transaction state update latency',
+      '100% idempotency guarantee under simulated concurrent duplicate hits'
+    ],
+    githubUrl: 'https://github.com/MALIBALAJI95',
+    liveUrl: 'https://balaji-mali095.lovable.app/'
+  },
+  {
+    id: 'multi-tenant-saas',
+    title: 'MULTI-TENANT SAAS PLATFORM',
+    seriesTag: 'B ORIGINAL',
+    category: 'Cloud & Distributed Systems',
+    subheadingTags: 'SAAS • SECURITY • DEVOPS',
+    themeColor: 'cyan',
+    iconType: 'multi-tenant',
+    matchScore: '98% Match',
+    year: '2026',
+    status: 'In Production',
+    posterBadge: 'ENTERPRISE SAAS',
+    featured: true,
+    coverImage: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80',
+    backdropImage: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=85',
+    shortDescription: 'Shared-database multi-tenancy with strict tenant isolation and 4-level JWT/RBAC.',
+    overview: 'An enterprise multi-tenant SaaS architecture offering resource isolation, workspace routing, automated tenant provisioning, and fine-grained access control (SuperAdmin, OrgAdmin, Member, Viewer). Built for horizontal scalability and high compliance.',
+    problemStatement: 'Shared-database SaaS architectures risk cross-tenant data leaks and permission escalation if tenant tenancy context is not strictly enforced at database and query layers.',
+    proposedSolution: 'Implemented tenant scoping middleware with PostgreSQL Row-Level Security (RLS) policies and cryptographically verified JWT claims, ensuring no workspace can ever inspect another tenant’s records.',
+    architectureDetails: [
+      'Tenant Scoping Middleware with PostgreSQL Row-Level Security (RLS)',
+      '4-Level Role-Based Access Control (RBAC) & Permission Matrices',
+      'Automated Workspace Provisioning & Custom Domain Routing',
+      'Docker Compose Multi-Container Orchestration with Healthchecks'
+    ],
+    techStack: ['Node.js', 'React', 'PostgreSQL', 'Docker Compose', 'TypeScript', 'Tailwind CSS'],
+    keyContributions: [
+      'Constructed database abstraction layer automatically injecting tenant IDs across all SQL queries.',
+      'Designed responsive dashboard with real-time membership invitations and audit logs.',
+      'Built automated test suites verifying cross-tenant leakage prevention.'
+    ],
+    results: [
+      'Zero cross-tenant data leaks across comprehensive security test suites',
+      'Instant sub-second workspace provisioning and onboarding'
+    ],
+    githubUrl: 'https://github.com/MALIBALAJI95',
+    liveUrl: 'https://balaji-mali095.lovable.app/'
+  },
+  {
+    id: 'sentinel-ai-cyber',
+    title: 'SENTINEL AI — INTRUSION DETECTION',
+    seriesTag: 'B ORIGINAL',
+    category: 'Fintech & Security',
+    subheadingTags: 'AI • CYBERSECURITY • DEEP LEARNING',
+    themeColor: 'red',
+    iconType: 'shield',
+    matchScore: '99% Match',
+    year: '2026',
+    status: 'Deployed',
+    posterBadge: 'CYBER AI',
+    featured: true,
+    coverImage: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80',
+    backdropImage: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1600&q=85',
+    shortDescription: 'Machine learning threat detection engine identifying network anomalies and malicious packet flows in real time.',
+    overview: 'Advanced cybersecurity threat detection system developed to safeguard modern cloud infrastructure from distributed denial of service (DDoS), port scanning, and anomalous network intrusions using deep neural networks and gradient-boosted trees.',
+    problemStatement: 'Rule-based firewalls cannot detect novel zero-day attacks and produce overwhelming numbers of false-positive alerts on high-throughput enterprise networks.',
+    proposedSolution: 'Built a streaming feature extraction pipeline analyzing packet flow vectors in microsecond intervals, feeding an ensemble classifier that flags security anomalies with minimal false-alarm overhead.',
+    architectureDetails: [
+      'Streaming Packet Flow Ingestion & Feature Normalization',
+      'Deep Neural Anomaly Detector & Random Forest Ensemble',
+      'Automated IP Quarantine & Alert Notification Dispatcher',
+      'FastAPI Microservice with Low-Latency Inference Runtime'
+    ],
+    techStack: ['Python', 'PyTorch', 'Scikit-learn', 'FastAPI', 'Docker', 'Pandas'],
+    keyContributions: [
+      'Extracted high-order statistical features from network flow records.',
+      'Trained ensemble model achieving exceptional detection accuracy across diverse threat classes.',
+      'Built interactive security analyst console for threat telemetry.'
+    ],
+    results: [
+      'Over 97% detection accuracy on malicious flow signatures',
+      'Sub-15ms inference latency per network flow sample'
+    ],
+    githubUrl: 'https://github.com/MALIBALAJI95',
+    liveUrl: 'https://balaji-mali095.lovable.app/'
+  },
+  {
     id: 'veriweave',
-    title: 'VeriWeave',
-    seriesTag: 'ORIGINAL SERIES',
+    title: 'VERIWEAVE — GROUNDED RAG',
+    seriesTag: 'B ORIGINAL',
     category: 'AI & Deep Learning',
+    subheadingTags: 'GENERATIVE AI • RAG • VECTOR SYSTEMS',
+    themeColor: 'purple',
+    iconType: 'rag-network',
     matchScore: '99% Match',
     year: '2026',
     status: 'In Production',
@@ -115,9 +233,12 @@ export const FEATURED_PROJECTS: Project[] = [
   },
   {
     id: 'clinicalbert-icd',
-    title: 'ClinicalBERT — Clinical ICD Coding',
-    seriesTag: 'RESEARCH ORIGINAL',
+    title: 'CLINICALBERT — MEDICAL NLP',
+    seriesTag: 'B ORIGINAL',
     category: 'AI & Deep Learning',
+    subheadingTags: 'HEALTHCARE AI • TRANSFORMERS • NLP',
+    themeColor: 'emerald',
+    iconType: 'medical-dna',
     matchScore: '98% Match',
     year: '2025',
     status: 'Research Paper',
@@ -135,7 +256,7 @@ export const FEATURED_PROJECTS: Project[] = [
       'Hierarchical Multi-Label Classification Head',
       'Asymmetric Loss Function to counter extreme class skew'
     ],
-    techStack: ['Python', 'PyTorch', 'Hugging Face Transformers', 'ClinicalBERT', 'Scikit-learn', 'Pandas', 'NumPy'],
+    techStack: ['Python', 'PyTorch', 'Hugging Face Transformers', 'ClinicalBERT', 'Scikit-learn', 'Pandas'],
     keyContributions: [
       'Preprocessed large-scale MIMIC-III clinical records with specialized medical tokenizers.',
       'Fine-tuned bio-clinical transformer layers with custom learning rate schedules and gradient clipping.',
@@ -150,9 +271,12 @@ export const FEATURED_PROJECTS: Project[] = [
   },
   {
     id: 'propseekr-engine',
-    title: 'PropSeekr Matching Engine',
-    seriesTag: 'CORE BACKEND',
+    title: 'PROPSEEKR MATCHING ENGINE',
+    seriesTag: 'B ORIGINAL',
     category: 'Cloud & Distributed Systems',
+    subheadingTags: 'DISTRIBUTED SYSTEMS • AWS CLOUD • REDIS',
+    themeColor: 'rose',
+    iconType: 'cloud-engine',
     matchScore: '99% Match',
     year: '2026',
     status: 'In Production',
@@ -185,9 +309,12 @@ export const FEATURED_PROJECTS: Project[] = [
   },
   {
     id: 'cropradar',
-    title: 'CropRadar — AgriVision AI',
-    seriesTag: 'APPLIED AI',
+    title: 'CROPRADAR — AGRIVISION AI',
+    seriesTag: 'B ORIGINAL',
     category: 'AI & Deep Learning',
+    subheadingTags: 'COMPUTER VISION • REMOTE SENSING • PYTORCH',
+    themeColor: 'lime',
+    iconType: 'satellite',
     matchScore: '97% Match',
     year: '2025',
     status: 'Deployed',
@@ -219,45 +346,13 @@ export const FEATURED_PROJECTS: Project[] = [
     liveUrl: 'https://balaji-mali095.lovable.app/'
   },
   {
-    id: 'edgeloop',
-    title: 'EdgeLoop — Human-in-the-Loop MLOps',
-    seriesTag: 'MLOPS PLATFORM',
-    category: 'Cloud & Distributed Systems',
-    matchScore: '96% Match',
-    year: '2025',
-    status: 'Open Source',
-    posterBadge: 'ACTIVE LEARNING',
-    featured: true,
-    coverImage: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80',
-    backdropImage: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1600&q=85',
-    shortDescription: 'Active learning and uncertainty triage engine for continuous model refinement.',
-    overview: 'EdgeLoop is a continuous machine learning workflow system that monitors model inference confidence scores in real time, routes borderline edge cases to human annotators, and triggers automated retraining loops.',
-    problemStatement: 'Production machine learning models experience accuracy decay due to concept drift, yet manually labeling thousands of data points is prohibitively expensive.',
-    proposedSolution: 'Created an intelligent active learning queue that samples only informative, high-uncertainty data points, routes them through a web review portal, and automatically updates the training pipeline.',
-    architectureDetails: [
-      'Uncertainty Sampling & Entropy Scoring Service',
-      'Human Review Queue with React Annotation UI',
-      'FastAPI Orchestration & Webhook Triggers',
-      'Automated Retraining and Model Registry Checkpointing'
-    ],
-    techStack: ['Python', 'FastAPI', 'React', 'TypeScript', 'Docker', 'PostgreSQL', 'Scikit-learn'],
-    keyContributions: [
-      'Implemented entropy-based sampling algorithms that minimize required annotation volume.',
-      'Built responsive human annotation interface with keyboard shortcut review capabilities.',
-      'Containerized the orchestration pipeline with Docker Compose for local and cloud testing.'
-    ],
-    results: [
-      'Reduced required manual annotation effort by up to 65%',
-      'Maintained consistent model accuracy over simulated drift scenarios'
-    ],
-    githubUrl: 'https://github.com/MALIBALAJI95',
-    liveUrl: 'https://balaji-mali095.lovable.app/'
-  },
-  {
     id: 'ganit-mitra',
-    title: 'Ganit-Mitra (गणित-मित्र)',
-    seriesTag: 'IMPACT SPECIAL',
+    title: 'GANIT-MITRA (गणित-मित्र)',
+    seriesTag: 'B ORIGINAL',
     category: 'Social Impact & EdTech',
+    subheadingTags: 'ACCESSIBLE AI • SPEECH RECOGNITION • PWA',
+    themeColor: 'orange',
+    iconType: 'voice-sound',
     matchScore: '98% Match',
     year: '2025',
     status: 'Deployed',
@@ -290,9 +385,12 @@ export const FEATURED_PROJECTS: Project[] = [
   },
   {
     id: 'gi-connect',
-    title: 'GI Connect',
-    seriesTag: 'COMMERCE ORIGINAL',
+    title: 'GI CONNECT — ARTISAN COMMERCE',
+    seriesTag: 'B ORIGINAL',
     category: 'Social Impact & EdTech',
+    subheadingTags: 'E-COMMERCE • PROVENANCE • AI ASSISTANT',
+    themeColor: 'amber',
+    iconType: 'artisan',
     matchScore: '97% Match',
     year: '2025',
     status: 'Deployed',
@@ -324,10 +422,51 @@ export const FEATURED_PROJECTS: Project[] = [
     liveUrl: 'https://balaji-mali095.lovable.app/'
   },
   {
+    id: 'edgeloop',
+    title: 'EDGELOOP — ACTIVE MLOPS',
+    seriesTag: 'B ORIGINAL',
+    category: 'Cloud & Distributed Systems',
+    subheadingTags: 'MLOPS • ACTIVE LEARNING • FASTAPI',
+    themeColor: 'blue',
+    iconType: 'active-loop',
+    matchScore: '96% Match',
+    year: '2025',
+    status: 'Open Source',
+    posterBadge: 'ACTIVE LEARNING',
+    featured: false,
+    coverImage: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80',
+    backdropImage: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1600&q=85',
+    shortDescription: 'Active learning and uncertainty triage engine for continuous model refinement.',
+    overview: 'EdgeLoop is a continuous machine learning workflow system that monitors model inference confidence scores in real time, routes borderline edge cases to human annotators, and triggers automated retraining loops.',
+    problemStatement: 'Production machine learning models experience accuracy decay due to concept drift, yet manually labeling thousands of data points is prohibitively expensive.',
+    proposedSolution: 'Created an intelligent active learning queue that samples only informative, high-uncertainty data points, routes them through a web review portal, and automatically updates the training pipeline.',
+    architectureDetails: [
+      'Uncertainty Sampling & Entropy Scoring Service',
+      'Human Review Queue with React Annotation UI',
+      'FastAPI Orchestration & Webhook Triggers',
+      'Automated Retraining and Model Registry Checkpointing'
+    ],
+    techStack: ['Python', 'FastAPI', 'React', 'TypeScript', 'Docker', 'PostgreSQL'],
+    keyContributions: [
+      'Implemented entropy-based sampling algorithms that minimize required annotation volume.',
+      'Built responsive human annotation interface with keyboard shortcut review capabilities.',
+      'Containerized the orchestration pipeline with Docker Compose for local and cloud testing.'
+    ],
+    results: [
+      'Reduced required manual annotation effort by up to 65%',
+      'Maintained consistent model accuracy over simulated drift scenarios'
+    ],
+    githubUrl: 'https://github.com/MALIBALAJI95',
+    liveUrl: 'https://balaji-mali095.lovable.app/'
+  },
+  {
     id: 'smart-classroom-erp',
-    title: 'Smart Classroom ERP',
-    seriesTag: 'FULL-STACK ENTERPRISE',
+    title: 'SMART CLASSROOM ERP',
+    seriesTag: 'B ORIGINAL',
     category: 'Full-Stack Engineering',
+    subheadingTags: 'FULL-STACK • EDTECH • POSTGRESQL',
+    themeColor: 'indigo',
+    iconType: 'classroom',
     matchScore: '95% Match',
     year: '2024',
     status: 'Deployed',
@@ -360,9 +499,12 @@ export const FEATURED_PROJECTS: Project[] = [
   },
   {
     id: 'localcart',
-    title: 'LocalCart — Hyperlocal Commerce',
-    seriesTag: 'COMMERCE PLATFORM',
+    title: 'LOCALCART — HYPERLOCAL COMMERCE',
+    seriesTag: 'B ORIGINAL',
     category: 'Full-Stack Engineering',
+    subheadingTags: 'HYPERLOCAL • SUPABASE • TYPESCRIPT',
+    themeColor: 'teal',
+    iconType: 'cart',
     matchScore: '94% Match',
     year: '2024',
     status: 'Deployed',
@@ -511,17 +653,17 @@ export const JOURNEY_SEASONS: JourneySeason[] = [
       {
         id: 's03e01',
         episodeNumber: 1,
-        title: 'Startup Agility: AI Web Systems at ThriveTogether',
-        period: 'February 2025 – May 2025',
-        role: 'AI-Web Development Intern',
-        organization: 'ThriveTogether',
-        synopsis: 'Joined ThriveTogether to engineer production web features and conversational AI capabilities. Developed backend endpoints, integrated chatbot workflows, and boosted user interaction rates.',
+        title: 'Fintech & Multi-Tenancy: Payment Gateway & SaaS Core',
+        period: 'Late 2025 – Early 2026',
+        role: 'Systems Architect',
+        organization: 'Production Systems Engineering',
+        synopsis: 'Engineered a mission-critical full-stack payment gateway system with strict state machines, UPI/card routes, and an enterprise multi-tenant SaaS platform with Row-Level Security.',
         technicalMilestones: [
-          'Built and deployed AI-integrated web interfaces and chat flows.',
-          'Constructed resilient Node.js and Express backend API layers.',
-          'Collaborated in rapid sprint cycles delivering feature-ready components to real users.'
+          'Architected idempotent UPI & card payment processing engine with Redis mutex locks.',
+          'Enforced multi-tenant data isolation with PostgreSQL RLS and 4-tier JWT authentication.',
+          'Built automated Docker Compose test suites for concurrent race condition testing.'
         ],
-        techStack: ['Node.js', 'React', 'AI Chatbot APIs', 'Express', 'REST APIs']
+        techStack: ['Node.js', 'PostgreSQL', 'Docker', 'Redis', 'Express', 'React']
       },
       {
         id: 's03e02',
@@ -724,12 +866,12 @@ export const SKILL_GROUPS: SkillGroup[] = [
       { name: 'Node.js', highlighted: true, tag: 'Production' },
       { name: 'Express', highlighted: true },
       { name: 'FastAPI', highlighted: true, tag: 'AI Backends' },
-      { name: 'PostgreSQL', highlighted: true, tag: 'Relational' },
-      { name: 'Redis', highlighted: true, tag: 'In-Memory Cache' },
+      { name: 'PostgreSQL', highlighted: true, tag: 'Relational & RLS' },
+      { name: 'Redis', highlighted: true, tag: 'In-Memory Cache & Locks' },
       { name: 'MongoDB', highlighted: false },
       { name: 'Supabase', highlighted: true },
       { name: 'RESTful API Design', highlighted: true },
-      { name: 'SQL Query Optimization', highlighted: true }
+      { name: 'Payment State Machines', highlighted: true, tag: 'Fintech' }
     ]
   },
   {
@@ -739,7 +881,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     description: 'Automated deployment pipelines and scalable AWS infrastructure',
     skills: [
       { name: 'AWS (ECS, RDS, S3, EC2)', highlighted: true, tag: 'Core Cloud' },
-      { name: 'Docker & Containerization', highlighted: true },
+      { name: 'Docker & Docker Compose', highlighted: true },
       { name: 'GitHub Actions (CI/CD)', highlighted: true, tag: '-80% Effort' },
       { name: 'Google Cloud Platform (GCP)', highlighted: false },
       { name: 'Linux System Administration', highlighted: true },
@@ -806,6 +948,15 @@ export const ACHIEVEMENTS: AchievementItem[] = [
     description: 'Fine-tuned domain-specific transformers on complex EHR summaries, addressing severe multi-label imbalance with asymmetric focal loss.',
     badge: 'AI RESEARCH',
     category: 'Academic'
+  },
+  {
+    id: 'fintech-saas-architecture',
+    title: 'Full-Stack Fintech & Multi-Tenant SaaS Architecture',
+    organization: 'Production Systems Engineering',
+    date: '2026',
+    description: 'Built an idempotent UPI & card payment gateway with deterministic state machines alongside an enterprise multi-tenant SaaS platform with Row-Level Security.',
+    badge: 'FINTECH & SAAS',
+    category: 'Certification'
   },
   {
     id: 'ganit-mitra-impact',

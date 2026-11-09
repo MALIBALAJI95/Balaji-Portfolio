@@ -1,6 +1,6 @@
-import React, { useRef, useState } from 'react';
-import { motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Sparkles, Filter } from 'lucide-react';
+import React, { useRef, useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ChevronLeft, ChevronRight, Sparkles, Filter, Layers, Compass } from 'lucide-react';
 import { Project, ProjectCategory } from '../../types';
 import { ProjectCard } from './ProjectCard';
 
@@ -14,44 +14,70 @@ export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({
   onSelectProject,
 }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+  const [scrollProgress, setScrollProgress] = useState(0);
 
-  const categories: Array<string> = [
+  const categories = [
     'All',
+    'Fintech & Security',
     'AI & Deep Learning',
     'Cloud & Distributed Systems',
     'Social Impact & EdTech',
-    'Full-Stack Engineering',
   ];
-
-  // Grouped rows for streaming presentation
-  const aiProjects = projects.filter((p) => p.category === 'AI & Deep Learning');
-  const cloudProjects = projects.filter((p) => p.category === 'Cloud & Distributed Systems');
-  const fullStackImpact = projects.filter(
-    (p) => p.category === 'Social Impact & EdTech' || p.category === 'Full-Stack Engineering'
-  );
 
   const filteredProjects =
     selectedCategory === 'All'
       ? projects
       : projects.filter((p) => p.category === selectedCategory);
 
+  const handleScrollUpdate = () => {
+    if (scrollContainerRef.current) {
+      const { scrollLeft, scrollWidth, clientWidth } = scrollContainerRef.current;
+      setCanScrollLeft(scrollLeft > 20);
+      setCanScrollRight(scrollLeft < scrollWidth - clientWidth - 20);
+      const total = scrollWidth - clientWidth;
+      setScrollProgress(total > 0 ? (scrollLeft / total) * 100 : 0);
+    }
+  };
+
+  useEffect(() => {
+    handleScrollUpdate();
+  }, [filteredProjects]);
+
+  const scrollByAmount = (direction: 'left' | 'right') => {
+    if (scrollContainerRef.current) {
+      const offset = scrollContainerRef.current.clientWidth * 0.75;
+      scrollContainerRef.current.scrollBy({
+        left: direction === 'left' ? -offset : offset,
+        behavior: 'smooth',
+      });
+      setTimeout(handleScrollUpdate, 350);
+    }
+  };
+
   return (
-    <section id="projects" className="py-20 bg-netflix-black relative z-10">
+    <section id="projects" className="py-24 bg-netflix-black relative z-10 overflow-hidden">
+      {/* Background ambient lighting */}
+      <div className="absolute top-1/2 left-1/4 w-[600px] h-[350px] bg-amber-500/5 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/2 right-1/4 w-[600px] h-[350px] bg-cyan-500/5 rounded-full blur-[140px] pointer-events-none" />
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-netflix-border/80">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-white/10">
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <span className="w-2 h-2 rounded-full bg-netflix-red" />
+              <span className="w-2 h-2 rounded-full bg-netflix-red animate-pulse" />
               <span className="text-xs uppercase font-mono tracking-widest text-netflix-textMuted">
-                Original Production Library
+                Cinema Production Rail
               </span>
             </div>
             <h2 className="font-bebas text-4xl sm:text-6xl text-white tracking-wide leading-none">
-              FEATURED ENGINEERING SYSTEMS
+              ORIGINAL SERIES & SYSTEMS
             </h2>
             <p className="text-sm text-zinc-400 mt-2 max-w-xl font-light">
-              Explore production architectures, research implementations, and verified software systems.
+              Explore custom-engineered production platforms, fintech state machines, multi-tenant SaaS security, and grounded generative AI.
             </p>
           </div>
 
@@ -61,10 +87,10 @@ export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all ${
                   selectedCategory === cat
-                    ? 'bg-netflix-red text-white shadow-md'
-                    : 'bg-netflix-card text-zinc-400 hover:text-white border border-netflix-border hover:border-zinc-500'
+                    ? 'bg-netflix-red text-white shadow-[0_0_20px_rgba(229,9,20,0.4)]'
+                    : 'bg-zinc-900 text-zinc-400 hover:text-white border border-white/10 hover:border-white/30'
                 }`}
               >
                 {cat}
@@ -72,115 +98,70 @@ export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({
             ))}
           </div>
         </div>
-      </div>
 
-      {/* If filtering a specific category or 'All' grid view */}
-      {selectedCategory !== 'All' ? (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredProjects.map((project) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                onSelect={onSelectProject}
+        {/* Scroll Progress Bar & Controls Header */}
+        <div className="flex items-center justify-between pt-4 text-xs font-mono text-zinc-500">
+          <div className="flex items-center gap-2">
+            <span>DRAG OR SCROLL TO BROWSE</span>
+            <span className="text-zinc-600">•</span>
+            <span className="text-zinc-400">{filteredProjects.length} Titles Available</span>
+          </div>
+
+          <div className="hidden sm:flex items-center gap-3">
+            {/* Scroll Indicator Track */}
+            <div className="w-28 h-1 bg-zinc-800 rounded-full overflow-hidden">
+              <div
+                className="h-full bg-netflix-red transition-all duration-200"
+                style={{ width: `${Math.max(15, scrollProgress)}%` }}
               />
-            ))}
+            </div>
+
+            {/* Manual Scroll Buttons */}
+            <div className="flex items-center gap-1.5">
+              <button
+                onClick={() => scrollByAmount('left')}
+                disabled={!canScrollLeft}
+                className="p-1.5 rounded-md bg-zinc-900 border border-white/10 text-zinc-300 hover:text-white hover:bg-zinc-800 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                aria-label="Scroll left"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                onClick={() => scrollByAmount('right')}
+                disabled={!canScrollRight}
+                className="p-1.5 rounded-md bg-zinc-900 border border-white/10 text-zinc-300 hover:text-white hover:bg-zinc-800 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                aria-label="Scroll right"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
           </div>
         </div>
-      ) : (
-        /* Curated Streaming Rows */
-        <div className="space-y-14">
-          <CarouselRow
-            title="TRENDING NOW — CORE AI & DEEP LEARNING"
-            subtitle="Fine-tuned transformer models, enterprise RAG, and computer vision"
-            projects={aiProjects}
-            onSelectProject={onSelectProject}
-          />
-
-          <CarouselRow
-            title="TOP RATED — CLOUD & DISTRIBUTED BACKENDS"
-            subtitle="AWS cloud deployments, high-throughput microservices, and MLOps pipelines"
-            projects={cloudProjects}
-            onSelectProject={onSelectProject}
-          />
-
-          <CarouselRow
-            title="ORIGINAL SERIES — SOCIAL IMPACT & ACCESSIBLE EDTECH"
-            subtitle="Offline voice-first Marathi arithmetic and ethical artisan commerce"
-            projects={fullStackImpact}
-            onSelectProject={onSelectProject}
-          />
-        </div>
-      )}
-    </section>
-  );
-};
-
-interface CarouselRowProps {
-  title: string;
-  subtitle: string;
-  projects: Project[];
-  onSelectProject: (project: Project) => void;
-}
-
-const CarouselRow: React.FC<CarouselRowProps> = ({
-  title,
-  subtitle,
-  projects,
-  onSelectProject,
-}) => {
-  const rowRef = useRef<HTMLDivElement>(null);
-  const [canScrollLeft, setCanScrollLeft] = useState(false);
-  const [canScrollRight, setCanScrollRight] = useState(true);
-
-  const checkScroll = () => {
-    if (rowRef.current) {
-      const { scrollLeft, scrollWidth, clientWidth } = rowRef.current;
-      setCanScrollLeft(scrollLeft > 10);
-      setCanScrollRight(scrollLeft < scrollWidth - clientWidth - 10);
-    }
-  };
-
-  const scroll = (direction: 'left' | 'right') => {
-    if (rowRef.current) {
-      const scrollAmount = rowRef.current.clientWidth * 0.75;
-      rowRef.current.scrollBy({
-        left: direction === 'left' ? -scrollAmount : scrollAmount,
-        behavior: 'smooth',
-      });
-      setTimeout(checkScroll, 300);
-    }
-  };
-
-  return (
-    <div className="relative group/row">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-4">
-        <h3 className="font-bebas text-2xl sm:text-3xl text-white tracking-wide">
-          {title}
-        </h3>
-        <p className="text-xs text-zinc-400 font-light -mt-0.5">{subtitle}</p>
       </div>
 
-      {/* Row Container with Scroll Buttons */}
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Left Arrow Button */}
+      {/* 3D Perspective Horizontal Carousel Track */}
+      <div className="relative w-full">
+        {/* Left Edge Fade & Floating Arrow Button */}
         {canScrollLeft && (
-          <button
-            onClick={() => scroll('left')}
-            className="absolute left-0 top-1/2 -translate-y-1/2 z-20 w-10 sm:w-12 h-36 bg-black/85 hover:bg-black/95 text-white flex items-center justify-center rounded-r-lg border border-l-0 border-netflix-border/80 shadow-2xl transition-all duration-200 opacity-0 group-hover/row:opacity-100"
-            aria-label="Scroll left"
-          >
-            <ChevronLeft className="w-6 h-6 text-white" />
-          </button>
+          <div className="absolute left-0 top-0 bottom-0 z-20 w-16 sm:w-24 bg-gradient-to-r from-netflix-black via-netflix-black/80 to-transparent flex items-center justify-start pl-4 pointer-events-none">
+            <button
+              onClick={() => scrollByAmount('left')}
+              className="pointer-events-auto w-10 sm:w-12 h-20 rounded-r-xl bg-black/80 hover:bg-black text-white border border-l-0 border-white/20 flex items-center justify-center shadow-2xl transition-all hover:scale-105"
+              aria-label="Previous titles"
+            >
+              <ChevronLeft className="w-6 h-6" />
+            </button>
+          </div>
         )}
 
-        {/* Scrollable Track */}
+        {/* The Horizontal Scrolling Track */}
         <div
-          ref={rowRef}
-          onScroll={checkScroll}
-          className="flex gap-5 overflow-x-auto no-scrollbar scroll-smooth py-3 px-1"
+          ref={scrollContainerRef}
+          onScroll={handleScrollUpdate}
+          className="flex gap-6 overflow-x-auto no-scrollbar scroll-smooth px-4 sm:px-8 lg:px-12 py-6 cursor-grab active:cursor-grabbing"
+          style={{ perspective: '1200px' }}
         >
-          {projects.map((project) => (
+          {filteredProjects.map((project) => (
             <ProjectCard
               key={project.id}
               project={project}
@@ -189,17 +170,19 @@ const CarouselRow: React.FC<CarouselRowProps> = ({
           ))}
         </div>
 
-        {/* Right Arrow Button */}
+        {/* Right Edge Fade & Floating Arrow Button */}
         {canScrollRight && (
-          <button
-            onClick={() => scroll('right')}
-            className="absolute right-0 top-1/2 -translate-y-1/2 z-20 w-10 sm:w-12 h-36 bg-black/85 hover:bg-black/95 text-white flex items-center justify-center rounded-l-lg border border-r-0 border-netflix-border/80 shadow-2xl transition-all duration-200 opacity-0 group-hover/row:opacity-100"
-            aria-label="Scroll right"
-          >
-            <ChevronRight className="w-6 h-6 text-white" />
-          </button>
+          <div className="absolute right-0 top-0 bottom-0 z-20 w-16 sm:w-24 bg-gradient-to-l from-netflix-black via-netflix-black/80 to-transparent flex items-center justify-end pr-4 pointer-events-none">
+            <button
+              onClick={() => scrollByAmount('right')}
+              className="pointer-events-auto w-10 sm:w-12 h-20 rounded-l-xl bg-black/80 hover:bg-black text-white border border-r-0 border-white/20 flex items-center justify-center shadow-2xl transition-all hover:scale-105"
+              aria-label="Next titles"
+            >
+              <ChevronRight className="w-6 h-6" />
+            </button>
+          </div>
         )}
       </div>
-    </div>
+    </section>
   );
 };
