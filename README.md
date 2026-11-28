@@ -1,113 +1,99 @@
-# BALAJI — THE ENGINEERING SERIES
-> A Premium Cinematic Developer Portfolio Inspired by a Streaming Platform
+# 🎬 Cinematic Streaming-Style Developer Portfolio
 
-[![React](https://img.shields.io/badge/React-18.3-61DAFB?logo=react&logoColor=black)](https://react.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![Vite](https://img.shields.io/badge/Vite-5.4-646CFF?logo=vite&logoColor=white)](https://vitejs.dev)
-[![TailwindCSS](https://img.shields.io/badge/Tailwind-3.4-38B2AC?logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
-[![Framer Motion](https://img.shields.io/badge/Framer_Motion-11.11-0055FF?logo=framer&logoColor=white)](https://www.framer.com/motion/)
+> **A high-impact, open-source developer portfolio template inspired by modern streaming platforms.**  
+> Built with **React 18**, **TypeScript**, **Vite**, **Tailwind CSS**, and **Framer Motion**.
 
-Designed and architected for **Balaji Jyotiram Mali** — AI Engineer, Applied Machine Learning Specialist, Generative AI Researcher, and Software Developer based in Bengaluru, India.
-
-- **LinkedIn:** [linkedin.com/in/balaji-mali0905](https://www.linkedin.com/in/balaji-mali0905/)
-- **GitHub:** [github.com/MALIBALAJI95](https://github.com/MALIBALAJI95)
-- **Portfolio:** [balaji-mali095.lovable.app](https://balaji-mali095.lovable.app/)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Visit_Site-E50914?style=for-the-badge&logo=githubpages&logoColor=white)](https://malibalaji95.github.io/Balaji-Portfolio/)
+[![React](https://img.shields.io/badge/React-18.3-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![TailwindCSS](https://img.shields.io/badge/Tailwind-3.4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](./LICENSE)
 
 ---
 
-## 🎬 Concept & Cinematic Architecture
+## ✨ Why This Template?
 
-This portfolio breaks away from conventional developer resumes by structuring Balaji’s journey, technical capabilities, and project footprint as an original **Netflix-style streaming series**:
+Forget boring static resumes. Present your engineering journey, technical systems, and work history as an **interactive streaming series**:
 
-- **Cinematic Intro:** Typographic title reveal (*"BALAJI — THE ENGINEERING SERIES"*), skippable with `Escape`, session-cached, and respecting `prefers-reduced-motion`.
-- **"Who's Exploring?" Profile Picker:** Audience-tailored perspectives (Recruiter, Developer, Explorer) that highlight relevant sections and focus areas without requiring accounts.
-- **Billboard Hero:** Full-bleed streaming billboard featuring live badges (*99% Match, 4 Seasons, 4K Ultra HD*), location coordinate (*Bengaluru, India*), and fast-action CTAs.
-- **Cinema-Grade Horizontal Carousel Rail:** 3D perspective scrollable rail featuring glowing custom vector illustrations (Payment Gateway credit cards, Multi-Tenant app grids, Cyber AI shields, RAG query graphs), vibrant ambient theme colors (Amber, Cyan, Red, Purple, Emerald), and hover cursor badge ("VIEW").
-- **Featured Systems:**
-  - **Payment Gateway System:** Full-stack UPI & card payment gateway built around a strict deterministic state machine with Redis distributed mutex locks.
-  - **Multi-Tenant SaaS Platform:** Shared-database multi-tenancy with strict PostgreSQL Row-Level Security (RLS) tenant isolation and 4-tier JWT/RBAC.
-  - **Sentinel AI — Intrusion Detection:** Deep learning threat detection engine identifying network flow anomalies in real time.
-  - **VeriWeave — Grounded RAG:** Adaptive multi-path retrieval engine with hybrid vector/BM25 indexing and citation verification.
-  - **ClinicalBERT — Medical ICD Coding:** Domain-adapted transformer classifier automating ICD medical code prediction from clinical summaries.
-  - **PropSeekr Matching Engine:** Real-time property-broker matchmaking engine running on AWS ECS with automated CI/CD slashing deployment overhead by 80%.
-  - **Ganit-Mitra (गणित-मित्र):** 100% offline, voice-first Marathi mathematics learning application for rural students.
-- **Project Detail Overlays:** Keyboard-accessible modal with in-depth problem statements, proposed solutions, architecture flows, tech stacks, and quantifiable benchmarks.
-- **My Journey (Seasons & Episodes):** 4 episodic seasons spanning university foundations (Season 1), medical transformer NLP (Season 2), AWS production systems (Season 3), and multi-path grounded RAG (Season 4).
-- **Technical Arsenal:** Filterable engineering capability matrix categorized cleanly without fake percentage bars.
-- **Experience Timeline:** Production credits timeline detailing roles at PropSeekr, RV University, ThriveTogether, and Dhee Center.
-- **Curriculum Vitae / Printable Resume:** Complete, printable, high-density CV modal with direct print and PDF export capabilities.
-- **Contact Console:** *"LET'S BUILD SOMETHING INTELLIGENT"* direct communication hub with one-click clipboard copying and dispatch transmission form.
+- **🎬 Cinematic Intro Sequence:** Animated typographic reveal with `Escape` skip and session persistence (respects `prefers-reduced-motion`).
+- **👤 "Who's Exploring?" Profile Picker:** Tailored viewer modes (*Recruiter*, *Developer*, *Explorer*) that adapt focus without fake logins.
+- **🎞️ 3D Perspective Project Carousel:** Smooth horizontal drag/scroll rail featuring glowing radial color themes (Amber, Cyan, Crimson, Purple, Emerald), custom SVG vector illustrations, and floating hover badges.
+- **🔍 Deep-Dive Architecture Modals:** Keyboard-accessible project overlays detailing Problem Statements, Proposed Solutions, System Architecture, and GitHub links.
+- **📺 Seasons & Episodes Timeline:** Chronological career storytelling structured into episodic Seasons.
+- **⚡ Technical Arsenal & Experience:** Clean categorized tech stack (no arbitrary percentage bars) paired with measurable production impact.
+- **📄 Built-in Printable CV:** High-density resume modal with one-click Print / Save PDF support.
+- **🚀 Zero-Config Auto-Deploy:** Ready out of the box for **GitHub Pages** (via included GitHub Actions workflow) and **Vercel**.
 
 ---
 
-## 🛠️ Tech Stack
+## 🛠️ Fork & Customize in 5 Minutes
 
-- **Framework:** React 18 + TypeScript
-- **Bundler & Build Tool:** Vite
-- **Styling:** Tailwind CSS (Custom streaming tokens: `#080808`, `#141414`, `#1C1C1C`, `#E50914`)
-- **Typography:** Bebas Neue (Cinematic titles), Space Grotesk (Brand headers), Inter (Body)
-- **Animations:** Framer Motion
-- **Icons:** Lucide React
+Anyone can fork this repository and launch their own streaming-style portfolio:
+
+### Step 1: Fork & Clone
+Click the **Fork** button at the top-right of this repository, then clone your fork locally:
+```bash
+git clone https://github.com/<your-username>/Balaji-Portfolio.git
+cd Balaji-Portfolio
+npm install
+```
+
+### Step 2: Update Your Data (Single File!)
+All personal information, projects, experience, skills, and achievements live in **one centralized file**:
+👉 [`src/data/portfolio.ts`](src/data/portfolio.ts)
+
+Open `src/data/portfolio.ts` and customize:
+- `PERSONAL_INFO`: Your name, title, bio, email, GitHub, LinkedIn, and education.
+- `FEATURED_PROJECTS`: Your projects, color themes (`amber`, `cyan`, `red`, `purple`, `emerald`, etc.), custom `iconType`, tech stack, and links.
+- `JOURNEY_SEASONS`: Your career milestones broken into Seasons and Episodes.
+- `WORK_EXPERIENCE`, `SKILL_GROUPS`, and `ACHIEVEMENTS`.
+
+### Step 3: Preview Locally
+```bash
+npm run dev
+```
+Open `http://localhost:3000` to see your customized portfolio live.
+
+### Step 4: Deploy for Free
+- **GitHub Pages (Automatic):** Simply go to your forked repo's **Settings → Pages → Source: GitHub Actions**. Every push to `main` automatically builds and publishes your site!
+- **Vercel:** Import your forked repository on [vercel.com/new](https://vercel.com/new) and click **Deploy**.
 
 ---
 
 ## 📂 Project Structure
 
 ```
-Balaji-Portfolio/
-├── public/
-│   └── (static assets & icons)
+├── .github/workflows/deploy.yml  # Automated GitHub Pages deployment
 ├── src/
 │   ├── components/
-│   │   ├── common/           # Footer & shared utilities
-│   │   ├── navigation/       # Glassmorphism navbar with mobile drawer
-│   │   ├── intro/            # Cinematic typographic intro sequence
-│   │   ├── profiles/         # "Who's exploring?" profile selector
-│   │   ├── hero/             # Billboard hero with live streaming badges
-│   │   ├── projects/         # 3D horizontal carousel, card graphics & modals
-│   │   ├── journey/          # 4-Season episodic career timeline
-│   │   ├── skills/           # Categorized technical arsenal
-│   │   ├── experience/       # Production experience timeline
-│   │   ├── achievements/     # Verified awards & appointments
-│   │   ├── resume/           # Printable curriculum vitae sheet
-│   │   └── contact/          # Direct outreach & dispatch console
-│   ├── data/
-│   │   └── portfolio.ts      # Centralized source of truth
-│   ├── types/
-│   │   └── index.ts          # Strictly typed data interfaces
-│   ├── utils/
-│   │   └── index.ts          # Style merging and motion helpers
-│   ├── App.tsx               # Orchestrator component
-│   ├── index.css             # Tailwind base & custom scrollbars
-│   └── main.tsx              # Application entry point
-├── package.json
-├── tailwind.config.js
-├── tsconfig.json
-├── vercel.json               # SPA routing configuration
-└── vite.config.ts
+│   │   ├── intro/                # Cinematic opening sequence
+│   │   ├── profiles/             # "Who's exploring?" viewer selector
+│   │   ├── navigation/           # Sticky glassmorphism navbar
+│   │   ├── hero/                 # Billboard hero section
+│   │   ├── projects/             # 3D carousel, SVG graphics & detail modals
+│   │   ├── journey/              # Seasons & Episodes career timeline
+│   │   ├── skills/               # Categorized technical arsenal
+│   │   ├── experience/           # Production experience cards
+│   │   ├── achievements/         # Milestones & leadership
+│   │   ├── resume/               # Printable CV modal
+│   │   └── contact/              # Contact console & footer
+│   ├── data/portfolio.ts         # 👈 Edit this file to customize everything!
+│   ├── types/index.ts            # TypeScript interfaces
+│   └── App.tsx                   # Main orchestrator
+├── LICENSE                       # Open-source MIT License
+├── vercel.json                   # SPA routing rules for Vercel
+└── vite.config.ts                # Configured with relative base paths
 ```
 
 ---
 
-## 🚀 Getting Started
+## 🤝 Contributing
 
-### 1. Installation
-```bash
-npm install
-```
-
-### 2. Local Development
-```bash
-npm run dev
-```
-Open your browser at `http://localhost:3000`.
-
-### 3. Production Build
-```bash
-npm run build
-```
+Contributions, new card SVG illustrations, and visual enhancements are always welcome! Feel free to open an issue or submit a pull request.
 
 ---
 
-## 🌐 Vercel Deployment
-The repository includes `vercel.json` configured for SPA routing. Connect the repository in Vercel with framework preset **Vite** and deploy directly.
+## 📄 License
+
+This project is open source under the **MIT License**. See [LICENSE](./LICENSE) for details.  
+*(If you use this template, a ⭐ star on the repository is appreciated!)*
