@@ -3,7 +3,7 @@
 > **A high-impact, open-source developer portfolio template inspired by modern streaming platforms.**  
 > Built with **React 18**, **TypeScript**, **Vite**, **Tailwind CSS**, and **Framer Motion**.
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Visit_Site-E50914?style=for-the-badge&logo=githubpages&logoColor=white)](https://malibalaji95.github.io/Balaji-Portfolio/)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Visit_Site-E50914?style=for-the-badge&logo=githubpages&logoColor=white)](https://malibalaji95.github.io/netflix-style-portfolio/)
 [![React](https://img.shields.io/badge/React-18.3-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![TailwindCSS](https://img.shields.io/badge/Tailwind-3.4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
@@ -33,8 +33,8 @@ Anyone can fork this repository and launch their own streaming-style portfolio:
 ### Step 1: Fork & Clone
 Click the **Fork** button at the top-right of this repository, then clone your fork locally:
 ```bash
-git clone https://github.com/<your-username>/Balaji-Portfolio.git
-cd Balaji-Portfolio
+git clone https://github.com/<your-username>/netflix-style-portfolio.git
+cd netflix-style-portfolio
 npm install
 ```
 
